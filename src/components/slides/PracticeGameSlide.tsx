@@ -8,8 +8,8 @@ interface PracticeGameSlideProps {
 
 interface Question {
   triangle: {
-    opposite: number;
-    adjacent: number;
+    opposite?: number;
+    adjacent?: number;
     hypotenuse?: number;
     angle?: number;
   };
