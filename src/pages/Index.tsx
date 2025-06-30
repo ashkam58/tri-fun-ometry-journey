@@ -5,13 +5,17 @@ import TitleSlide from '../components/slides/TitleSlide';
 import ObjectivesSlide from '../components/slides/ObjectivesSlide';
 import BigIdeaSlide from '../components/slides/BigIdeaSlide';
 import MagicChantSlide from '../components/slides/MagicChantSlide';
+import TriangleAnatomySlide from '../components/slides/TriangleAnatomySlide';
+import PracticeGameSlide from '../components/slides/PracticeGameSlide';
 import AudioControls from '../components/AudioControls';
 
 const slides = [
   { component: TitleSlide, title: "Welcome" },
   { component: ObjectivesSlide, title: "Learning Objectives" },
   { component: BigIdeaSlide, title: "The Big Idea" },
+  { component: TriangleAnatomySlide, title: "Triangle Anatomy" },
   { component: MagicChantSlide, title: "SOH CAH TOA" },
+  { component: PracticeGameSlide, title: "Practice Game" },
 ];
 
 const Index = () => {
