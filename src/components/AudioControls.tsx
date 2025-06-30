@@ -39,7 +39,7 @@ const AudioControls: React.FC<AudioControlsProps> = ({ audioUrl }) => {
   }
 
   return (
-    <div className="fixed bottom-4 right-4 flex items-center space-x-2">
+    <div className="fixed bottom-20 right-4 flex items-center space-x-2 z-10">
       {/* Audio Element */}
       <audio
         ref={audioRef}
