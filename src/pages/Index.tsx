@@ -7,6 +7,7 @@ import BigIdeaSlide from '../components/slides/BigIdeaSlide';
 import MagicChantSlide from '../components/slides/MagicChantSlide';
 import TriangleAnatomySlide from '../components/slides/TriangleAnatomySlide';
 import PracticeGameSlide from '../components/slides/PracticeGameSlide';
+import HireMe from '@/components/slides/hireMe';
 import AudioControls from '../components/AudioControls';
 
 const slides = [
@@ -16,6 +17,7 @@ const slides = [
   { component: TriangleAnatomySlide, title: "Triangle Anatomy" },
   { component: MagicChantSlide, title: "SOH CAH TOA" },
   { component: PracticeGameSlide, title: "Practice Game" },
+  { component: HireMe, title: "Hire Me" },
 ];
 
 const Index = () => {
