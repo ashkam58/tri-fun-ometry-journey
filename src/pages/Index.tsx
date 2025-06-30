@@ -7,7 +7,7 @@ import BigIdeaSlide from '../components/slides/BigIdeaSlide';
 import MagicChantSlide from '../components/slides/MagicChantSlide';
 import TriangleAnatomySlide from '../components/slides/TriangleAnatomySlide';
 import PracticeGameSlide from '../components/slides/PracticeGameSlide';
-import HireMe from '@/components/slides/hireMe';
+import HireMe from '../components/slides/HireMe';
 import AudioControls from '../components/AudioControls';
 
 const slides = [
