@@ -25,7 +25,10 @@ const Index = () => {
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
 
   const nextSlide = () => {
-    if (currentSlide < slides.length - 1) {
+    if (currentSlide === slides.length - 1) {
+      setCurrentSlide(0);
+      setAudioUrl(null);
+    } else {
       setCurrentSlide(currentSlide + 1);
       setAudioUrl(null); // Reset audio when changing slides
     }
@@ -81,7 +84,7 @@ const Index = () => {
           onClick={nextSlide}
           className="flex items-center space-x-2 px-6 py-3 bg-indigo-600 text-white rounded-lg font-poppins font-medium hover:bg-indigo-700 hover:scale-105 transition-all duration-200"
         >
-          <span>{currentSlide === slides.length - 1 ? 'Finish' : 'Next'}</span>
+          <span>{currentSlide === slides.length - 1 ? 'Start again' : 'Next'}</span>
           <ChevronRight size={20} />
         </button>
       </nav>

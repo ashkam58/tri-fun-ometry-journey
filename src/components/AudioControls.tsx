@@ -1,54 +1,45 @@
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Play, Pause, Volume2, FileText } from 'lucide-react';
 
 interface AudioControlsProps {
   audioUrl: string | null;
 }
 
+/* Reads the text of the slide on screen with the browser's own voice. */
+const slideText = () => {
+  const copy = document.querySelector('main')?.cloneNode(true) as HTMLElement | undefined;
+  copy?.querySelectorAll('svg, button, input').forEach(el => el.remove());
+  const parts = copy ? Array.from(copy.querySelectorAll('h1, h2, h3, h4, p, li')).map(el => el.textContent?.trim()) : [];
+  return parts.filter(Boolean).join('. ').replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, '').replace(/([.!?])\./g, '$1');
+};
+
 const AudioControls: React.FC<AudioControlsProps> = ({ audioUrl }) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [showTranscript, setShowTranscript] = useState(false);
-  const audioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
     setIsPlaying(false);
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.currentTime = 0;
-    }
+    setShowTranscript(false);
+    return () => window.speechSynthesis?.cancel();
   }, [audioUrl]);
 
   const togglePlay = () => {
-    if (!audioRef.current || !audioUrl) return;
-
-    if (isPlaying) {
-      audioRef.current.pause();
-    } else {
-      audioRef.current.play();
-    }
-    setIsPlaying(!isPlaying);
+    window.speechSynthesis.cancel();
+    if (isPlaying) { setIsPlaying(false); return; }
+    const speech = new SpeechSynthesisUtterance(slideText());
+    speech.rate = 0.95;
+    speech.onend = speech.onerror = () => setIsPlaying(false);
+    window.speechSynthesis.speak(speech);
+    setIsPlaying(true);
   };
 
-  const handleAudioEnd = () => {
-    setIsPlaying(false);
-  };
-
-  if (!audioUrl) {
+  if (!audioUrl || !('speechSynthesis' in window)) {
     return null;
   }
 
   return (
     <div className="fixed bottom-20 right-4 flex items-center space-x-2 z-10">
-      {/* Audio Element */}
-      <audio
-        ref={audioRef}
-        src={audioUrl}
-        onEnded={handleAudioEnd}
-        onPause={() => setIsPlaying(false)}
-        onPlay={() => setIsPlaying(true)}
-      />
-
       {/* Transcript Button */}
       <button
         onClick={() => setShowTranscript(!showTranscript)}
@@ -103,7 +94,7 @@ const AudioControls: React.FC<AudioControlsProps> = ({ audioUrl }) => {
             </button>
           </div>
           <p className="text-sm font-lora text-gray-700 leading-relaxed">
-            Audio transcript would appear here for accessibility compliance.
+            {slideText()}
           </p>
         </div>
       )}
